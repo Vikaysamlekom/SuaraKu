@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Panel admin simulasi SUARAKU untuk mengubah status tindak lanjut laporan mahasiswa." />
+  <title>Panel Admin — SUARAKU</title>
+  <link rel="icon" type="image/svg+xml" href="assets/img/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <!-- ================= NAVBAR ================= -->
+  <header class="site-header">
+    <nav class="navbar container" aria-label="Navigasi utama">
+      <a class="brand" href="index.html" aria-label="SUARAKU, kembali ke beranda">
+        <span class="brand-icon"><i class="fa-solid fa-bullhorn" aria-hidden="true"></i></span>
+        <span class="brand-text">SUARA<span>KU</span></span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="navMenu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <div class="nav-menu" id="navMenu">
+        <a class="nav-link" href="index.html">Beranda</a>
+        <a class="nav-link" href="laporan.html">Laporan</a>
+        <a class="nav-link" href="dashboard.html">Dashboard</a>
+        <a class="nav-link active" href="admin.html" aria-current="page">Admin</a>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Aktifkan tema gelap">
+          <i class="fa-solid fa-moon" aria-hidden="true"></i>
+        </button>
+        <a class="btn btn-primary btn-sm nav-cta" href="buat-laporan.html">
+          <i class="fa-solid fa-plus" aria-hidden="true"></i> Buat Laporan
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ================= JUDUL HALAMAN ================= -->
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Beranda</a>
+          <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+          <span>Admin</span>
+        </nav>
+        <h1>Panel Admin</h1>
+        <p>
+          Simulasi panel pengelola: ubah status tindak lanjut laporan dan tambahkan catatan.
+          Setiap perubahan akan tercatat di timeline laporan.
+        </p>
+      </div>
+    </section>
+
+    <section class="page-section">
+      <div class="container">
+        <!-- ================= LOGIN ADMIN ================= -->
+        <div class="admin-login" id="adminLogin">
+          <div class="login-icon"><i class="fa-solid fa-user-shield" aria-hidden="true"></i></div>
+          <h2>Masuk sebagai Admin</h2>
+          <p>Panel ini hanya untuk simulasi demo, tanpa backend dan tanpa database.</p>
+
+          <form id="loginForm" novalidate>
+            <div class="form-group" id="grupPassword">
+              <label class="form-label" for="passwordAdmin">Password Admin</label>
+              <input class="form-control" type="password" id="passwordAdmin" placeholder="Masukkan password demo" autocomplete="current-password" />
+              <span class="error-text">
+                <i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>
+                <span id="errorPassword">Password salah. Coba lagi.</span>
+              </span>
+            </div>
+
+            <button class="btn btn-primary btn-block" type="submit">
+              <i class="fa-solid fa-right-to-bracket" aria-hidden="true"></i> Masuk
+            </button>
+          </form>
+
+          <div class="login-hint">
+            <i class="fa-solid fa-key" aria-hidden="true"></i>
+            Password demo: <code>admin123</code>.
+            <button class="btn btn-ghost btn-sm" type="button" id="isiDemo">Isi otomatis</button>
+          </div>
+        </div>
+
+        <!-- ================= PANEL ADMIN ================= -->
+        <div class="hidden" id="adminPanel">
+          <div class="admin-bar">
+            <div class="admin-user">
+              <div class="avatar" aria-hidden="true">AD</div>
+              <div>
+                <strong>Administrator</strong>
+                <small>Sesi simulasi admin</small>
+              </div>
+            </div>
+            <div class="admin-toolbar">
+              <a class="btn btn-outline btn-sm" href="dashboard.html">
+                <i class="fa-solid fa-chart-simple" aria-hidden="true"></i> Dashboard
+              </a>
+              <button class="btn btn-outline btn-sm" type="button" id="btnLogout">
+                <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i> Keluar
+              </button>
+            </div>
+          </div>
+
+          <div class="admin-summary">
+            <div class="mini-stat">
+              <strong id="adminTotal">0</strong>
+              <small>Total laporan</small>
+            </div>
+            <div class="mini-stat">
+              <strong id="adminDikirim">0</strong>
+              <small>Dikirim</small>
+            </div>
+            <div class="mini-stat">
+              <strong id="adminProses">0</strong>
+              <small>Sedang diproses</small>
+            </div>
+            <div class="mini-stat">
+              <strong id="adminSelesai">0</strong>
+              <small>Selesai</small>
+            </div>
+          </div>
+
+          <div class="admin-toolbar">
+            <div class="search-wrap">
+              <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+              <input class="form-control" type="search" id="adminSearch" placeholder="Cari judul, pelapor, atau lokasi..." autocomplete="off" />
+            </div>
+            <select class="form-select" id="adminFilterStatus" aria-label="Filter status laporan">
+              <option value="">Semua status</option>
+              <option value="Dikirim">Dikirim</option>
+              <option value="Diverifikasi">Diverifikasi</option>
+              <option value="Sedang Diproses">Sedang Diproses</option>
+              <option value="Selesai">Selesai</option>
+              <option value="Ditolak">Ditolak</option>
+            </select>
+            <button class="btn btn-outline btn-sm" type="button" id="adminResetFilter">
+              <i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Reset
+            </button>
+          </div>
+
+          <div class="table-card">
+            <div class="chart-head">
+              <h2><i class="fa-solid fa-table-list" aria-hidden="true"></i> Kelola Laporan</h2>
+              <small id="adminHasil">0 laporan</small>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table admin-table">
+                <thead>
+                  <tr>
+                    <th scope="col">#</th>
+                    <th scope="col">Laporan</th>
+                    <th scope="col">Lokasi</th>
+                    <th scope="col">Pelapor</th>
+                    <th scope="col">Tanggal</th>
+                    <th scope="col">Vote</th>
+                    <th scope="col">Prioritas</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">Catatan</th>
+                    <th scope="col">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="adminTableBody">
+                  <!-- Diisi oleh admin.js -->
+                </tbody>
+              </table>
+            </div>
+
+            <p class="admin-note">
+              <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+              Pilih status baru lalu klik <strong>Simpan</strong>. Catatan akan muncul pada timeline
+              tindak lanjut di halaman detail laporan.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html">
+            <span class="brand-icon"><i class="fa-solid fa-bullhorn" aria-hidden="true"></i></span>
+            <span class="brand-text">SUARA<span>KU</span></span>
+          </a>
+          <p>
+            Platform pengumpulan, pemetaan, dan prioritas masalah mahasiswa.
+            Suara Mahasiswa, Kampus Lebih Baik.
+          </p>
+          <div class="footer-social">
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram SUARAKU"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+            <a href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="X SUARAKU"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a>
+            <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" aria-label="YouTube SUARAKU"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h3>Navigasi</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="laporan.html">Daftar Laporan</a></li>
+            <li><a href="buat-laporan.html">Buat Laporan</a></li>
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="admin.html">Panel Admin</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Kategori</h3>
+          <ul class="footer-links">
+            <li><a href="laporan.html?kategori=Jaringan%2FWi-Fi">Jaringan/Wi-Fi</a></li>
+            <li><a href="laporan.html?kategori=Fasilitas%20Kelas">Fasilitas Kelas</a></li>
+            <li><a href="laporan.html?kategori=Parkir">Parkir</a></li>
+            <li><a href="laporan.html?kategori=Kebersihan">Kebersihan</a></li>
+            <li><a href="laporan.html?kategori=Keamanan">Keamanan</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Informasi</h3>
+          <ul class="footer-contact">
+            <li><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Kampus Merdeka, Indonesia</li>
+            <li><i class="fa-solid fa-envelope" aria-hidden="true"></i> halo@suaraku.kampus</li>
+            <li><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Project demo frontend-only</li>
+          </ul>
+          <ul class="footer-links footer-reset">
+            <li><button type="button" data-reset-demo><i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Reset Data Demo</button></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; <span data-tahun>2026</span> SUARAKU. Dibuat untuk tugas Pemrograman Web 1.</span>
+        <span>HTML5 &middot; CSS3 &middot; Vanilla JavaScript</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Jelajahi laporan masalah kampus yang dikirim mahasiswa. Filter berdasarkan kategori, lokasi, status, dan vote." />
+  <title>Daftar Laporan — SUARAKU</title>
+  <link rel="icon" type="image/svg+xml" href="assets/img/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <!-- ================= NAVBAR ================= -->
+  <header class="site-header">
+    <nav class="navbar container" aria-label="Navigasi utama">
+      <a class="brand" href="index.html" aria-label="SUARAKU, kembali ke beranda">
+        <span class="brand-icon"><i class="fa-solid fa-bullhorn" aria-hidden="true"></i></span>
+        <span class="brand-text">SUARA<span>KU</span></span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="navMenu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <div class="nav-menu" id="navMenu">
+        <a class="nav-link" href="index.html">Beranda</a>
+        <a class="nav-link active" href="laporan.html" aria-current="page">Laporan</a>
+        <a class="nav-link" href="dashboard.html">Dashboard</a>
+        <a class="nav-link" href="admin.html">Admin</a>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Aktifkan tema gelap">
+          <i class="fa-solid fa-moon" aria-hidden="true"></i>
+        </button>
+        <a class="btn btn-primary btn-sm nav-cta" href="buat-laporan.html">
+          <i class="fa-solid fa-plus" aria-hidden="true"></i> Buat Laporan
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ================= JUDUL HALAMAN ================= -->
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Beranda</a>
+          <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+          <span>Laporan</span>
+        </nav>
+        <h1>Daftar Laporan Mahasiswa</h1>
+        <p>
+          Temukan masalah yang dilaporkan, dukung dengan vote, dan pantau status tindak lanjutnya.
+          Gunakan filter untuk mempersempit pencarian.
+        </p>
+      </div>
+    </section>
+
+    <!-- ================= FILTER & DAFTAR ================= -->
+    <section class="page-section">
+      <div class="container">
+        <form class="filter-panel" id="filterForm" role="search" aria-label="Filter laporan">
+          <div class="filter-top">
+            <div class="form-group">
+              <label class="form-label" for="searchInput">Cari laporan</label>
+              <div class="search-wrap">
+                <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                <input class="form-control" type="search" id="searchInput" placeholder="Cari judul, lokasi, atau kata kunci..." autocomplete="off" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="sortSelect">Urutkan</label>
+              <select class="form-select" id="sortSelect">
+                <option value="terbaru">Terbaru</option>
+                <option value="vote">Vote Terbanyak</option>
+                <option value="prioritas">Prioritas Tertinggi</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="filter-grid">
+            <div class="form-group">
+              <label class="form-label" for="filterKategori">Kategori</label>
+              <select class="form-select" id="filterKategori">
+                <option value="">Semua kategori</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="filterLokasi">Lokasi</label>
+              <select class="form-select" id="filterLokasi">
+                <option value="">Semua lokasi</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="filterStatus">Status</label>
+              <select class="form-select" id="filterStatus">
+                <option value="">Semua status</option>
+                <option value="Dikirim">Dikirim</option>
+                <option value="Diverifikasi">Diverifikasi</option>
+                <option value="Sedang Diproses">Sedang Diproses</option>
+                <option value="Selesai">Selesai</option>
+                <option value="Ditolak">Ditolak</option>
+              </select>
+            </div>
+          </div>
+        </form>
+
+        <div class="results-bar">
+          <p id="hasilInfo">Menampilkan <strong id="jumlahHasil">0</strong> dari <strong id="totalLaporan">0</strong> laporan</p>
+          <button class="btn btn-ghost btn-sm" type="button" id="resetFilter">
+            <i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Reset Filter
+          </button>
+        </div>
+
+        <div class="laporan-grid" id="laporanGrid" aria-live="polite">
+          <!-- Kartu laporan diisi oleh laporan.js -->
+        </div>
+
+        <div class="empty-state hidden" id="emptyState">
+          <div class="empty-icon"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></div>
+          <h3>Laporan tidak ditemukan</h3>
+          <p>Coba ubah kata kunci atau reset filter untuk melihat semua laporan yang tersedia.</p>
+          <button class="btn btn-primary" type="button" data-reset-filter>
+            <i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Tampilkan Semua Laporan
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html">
+            <span class="brand-icon"><i class="fa-solid fa-bullhorn" aria-hidden="true"></i></span>
+            <span class="brand-text">SUARA<span>KU</span></span>
+          </a>
+          <p>
+            Platform pengumpulan, pemetaan, dan prioritas masalah mahasiswa.
+            Suara Mahasiswa, Kampus Lebih Baik.
+          </p>
+          <div class="footer-social">
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram SUARAKU"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+            <a href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="X SUARAKU"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a>
+            <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" aria-label="YouTube SUARAKU"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h3>Navigasi</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="laporan.html">Daftar Laporan</a></li>
+            <li><a href="buat-laporan.html">Buat Laporan</a></li>
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="admin.html">Panel Admin</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Kategori</h3>
+          <ul class="footer-links">
+            <li><a href="laporan.html?kategori=Jaringan%2FWi-Fi">Jaringan/Wi-Fi</a></li>
+            <li><a href="laporan.html?kategori=Fasilitas%20Kelas">Fasilitas Kelas</a></li>
+            <li><a href="laporan.html?kategori=Parkir">Parkir</a></li>
+            <li><a href="laporan.html?kategori=Kebersihan">Kebersihan</a></li>
+            <li><a href="laporan.html?kategori=Keamanan">Keamanan</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Informasi</h3>
+          <ul class="footer-contact">
+            <li><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Kampus Merdeka, Indonesia</li>
+            <li><i class="fa-solid fa-envelope" aria-hidden="true"></i> halo@suaraku.kampus</li>
+            <li><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Project demo frontend-only</li>
+          </ul>
+          <ul class="footer-links footer-reset">
+            <li><button type="button" data-reset-demo><i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Reset Data Demo</button></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; <span data-tahun>2026</span> SUARAKU. Dibuat untuk tugas Pemrograman Web 1.</span>
+        <span>HTML5 &middot; CSS3 &middot; Vanilla JavaScript</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/laporan.js"></script>
+</body>
+</html>

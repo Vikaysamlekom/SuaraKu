@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="SUARAKU — platform pengaduan dan pemetaan masalah kampus. Suara Mahasiswa, Kampus Lebih Baik." />
+  <title>SUARAKU — Suara Mahasiswa, Kampus Lebih Baik</title>
+  <link rel="icon" type="image/svg+xml" href="assets/img/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <!-- ================= NAVBAR ================= -->
+  <header class="site-header">
+    <nav class="navbar container" aria-label="Navigasi utama">
+      <a class="brand" href="index.html" aria-label="SUARAKU, kembali ke beranda">
+        <span class="brand-icon"><i class="fa-solid fa-bullhorn" aria-hidden="true"></i></span>
+        <span class="brand-text">SUARA<span>KU</span></span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="navMenu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <div class="nav-menu" id="navMenu">
+        <a class="nav-link active" href="index.html" aria-current="page">Beranda</a>
+        <a class="nav-link" href="laporan.html">Laporan</a>
+        <a class="nav-link" href="dashboard.html">Dashboard</a>
+        <a class="nav-link" href="admin.html">Admin</a>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Aktifkan tema gelap">
+          <i class="fa-solid fa-moon" aria-hidden="true"></i>
+        </button>
+        <a class="btn btn-primary btn-sm nav-cta" href="buat-laporan.html">
+          <i class="fa-solid fa-plus" aria-hidden="true"></i> Buat Laporan
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ================= HERO ================= -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="hero-badge"><span class="dot" aria-hidden="true"></span> Platform aspirasi mahasiswa</span>
+          <h1>Suara Mahasiswa,<br /><span class="highlight">Kampus Lebih Baik.</span></h1>
+          <p class="hero-lead">
+            Laporkan masalah di lingkungan kampus, dukung keluhan mahasiswa lain lewat vote,
+            dan pantau tindak lanjutnya secara transparan. Semua dalam satu tempat.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-accent btn-lg" href="buat-laporan.html">
+              <i class="fa-solid fa-bullhorn" aria-hidden="true"></i> Laporkan Masalah
+            </a>
+            <a class="btn btn-outline btn-lg" href="laporan.html">
+              <i class="fa-solid fa-list-check" aria-hidden="true"></i> Lihat Laporan
+            </a>
+          </div>
+
+          <div class="hero-note">
+            <span><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Gratis, tanpa login</span>
+            <span><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Bisa anonim</span>
+            <span><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Data transparan</span>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="mock-card" id="heroCard">
+            <!-- Diisi otomatis oleh main.js dengan laporan prioritas tertinggi -->
+          </div>
+          <span class="float-chip chip-1"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i> Prioritas kampus</span>
+          <span class="float-chip chip-2"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Tindak lanjut nyata</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= STATISTIK RINGKAS ================= -->
+    <section class="section" aria-labelledby="judulStatistik">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow"><i class="fa-solid fa-chart-simple" aria-hidden="true"></i> Data terkini</span>
+          <h2 id="judulStatistik">Suara yang Terus Bertambah</h2>
+          <p>Angka ini dihitung langsung dari laporan yang tersimpan di browser kamu.</p>
+        </div>
+
+        <div class="stats-grid reveal">
+          <article class="stat-card">
+            <span class="stat-icon"><i class="fa-solid fa-file-lines" aria-hidden="true"></i></span>
+            <div>
+              <div class="stat-number" id="statTotal">0</div>
+              <div class="stat-label">Total Laporan</div>
+            </div>
+          </article>
+          <article class="stat-card">
+            <span class="stat-icon"><i class="fa-solid fa-thumbs-up" aria-hidden="true"></i></span>
+            <div>
+              <div class="stat-number" id="statVote">0</div>
+              <div class="stat-label">Total Vote</div>
+            </div>
+          </article>
+          <article class="stat-card">
+            <span class="stat-icon"><i class="fa-solid fa-circle-check" aria-hidden="true"></i></span>
+            <div>
+              <div class="stat-number" id="statSelesai">0</div>
+              <div class="stat-label">Laporan Selesai</div>
+            </div>
+          </article>
+          <article class="stat-card">
+            <span class="stat-icon"><i class="fa-solid fa-gears" aria-hidden="true"></i></span>
+            <div>
+              <div class="stat-number" id="statProses">0</div>
+              <div class="stat-label">Sedang Ditangani</div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CARA KERJA ================= -->
+    <section class="section section-alt" aria-labelledby="judulCaraKerja">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow"><i class="fa-solid fa-route" aria-hidden="true"></i> Cara kerja</span>
+          <h2 id="judulCaraKerja">Tiga Langkah, Suaramu Didengar</h2>
+          <p>Prosesnya sederhana dan bisa dilakukan kapan saja langsung dari browser.</p>
+        </div>
+
+        <div class="steps-grid reveal">
+          <article class="step-card">
+            <span class="step-number" aria-hidden="true">01</span>
+            <span class="step-icon"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i></span>
+            <h3>Laporkan</h3>
+            <p>Isi form laporan, pilih kategori dan lokasi, lalu lampirkan foto bukti bila ada.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-number" aria-hidden="true">02</span>
+            <span class="step-icon"><i class="fa-solid fa-thumbs-up" aria-hidden="true"></i></span>
+            <h3>Vote</h3>
+            <p>Dukung masalah yang paling penting. Semakin banyak vote, semakin tinggi prioritasnya.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-number" aria-hidden="true">03</span>
+            <span class="step-icon"><i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i></span>
+            <h3>Pantau Tindak Lanjut</h3>
+            <p>Ikuti perubahan status dari diverifikasi, diproses, hingga selesai lewat timeline.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TOP 5 PRIORITAS ================= -->
+    <section class="section" aria-labelledby="judulTop5">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow"><i class="fa-solid fa-fire" aria-hidden="true"></i> Perlu perhatian</span>
+          <h2 id="judulTop5">Top 5 Masalah Prioritas</h2>
+          <p>Diurutkan dari skor prioritas tertinggi: (vote × 2) + bobot urgensi.</p>
+        </div>
+
+        <div class="top-list reveal" id="top5List">
+          <!-- Diisi otomatis oleh main.js -->
+        </div>
+
+        <div class="text-center section-cta">
+          <a class="btn btn-primary" href="laporan.html">
+            Lihat Semua Laporan <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= KATEGORI ================= -->
+    <section class="section section-alt" aria-labelledby="judulKategori">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow"><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Kategori</span>
+          <h2 id="judulKategori">Masalah Apa yang Sering Terjadi?</h2>
+          <p>Pilih kategori untuk melihat laporan yang relevan.</p>
+        </div>
+
+        <div class="kategori-grid reveal" id="kategoriGrid">
+          <!-- Diisi otomatis oleh main.js -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html">
+            <span class="brand-icon"><i class="fa-solid fa-bullhorn" aria-hidden="true"></i></span>
+            <span class="brand-text">SUARA<span>KU</span></span>
+          </a>
+          <p>
+            Platform pengumpulan, pemetaan, dan prioritas masalah mahasiswa.
+            Suara Mahasiswa, Kampus Lebih Baik.
+          </p>
+          <div class="footer-social">
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram SUARAKU"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+            <a href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="X SUARAKU"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a>
+            <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" aria-label="YouTube SUARAKU"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h3>Navigasi</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="laporan.html">Daftar Laporan</a></li>
+            <li><a href="buat-laporan.html">Buat Laporan</a></li>
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="admin.html">Panel Admin</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Kategori</h3>
+          <ul class="footer-links">
+            <li><a href="laporan.html?kategori=Jaringan%2FWi-Fi">Jaringan/Wi-Fi</a></li>
+            <li><a href="laporan.html?kategori=Fasilitas%20Kelas">Fasilitas Kelas</a></li>
+            <li><a href="laporan.html?kategori=Parkir">Parkir</a></li>
+            <li><a href="laporan.html?kategori=Kebersihan">Kebersihan</a></li>
+            <li><a href="laporan.html?kategori=Keamanan">Keamanan</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Informasi</h3>
+          <ul class="footer-contact">
+            <li><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Kampus Merdeka, Indonesia</li>
+            <li><i class="fa-solid fa-envelope" aria-hidden="true"></i> halo@suaraku.kampus</li>
+            <li><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Project demo frontend-only</li>
+          </ul>
+          <ul class="footer-links footer-reset">
+            <li><button type="button" data-reset-demo><i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Reset Data Demo</button></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; <span data-tahun>2026</span> SUARAKU. Dibuat untuk tugas Pemrograman Web 1.</span>
+        <span>HTML5 &middot; CSS3 &middot; Vanilla JavaScript</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
