@@ -2,7 +2,7 @@
    SUARAKU — admin.js
    Simulasi panel admin:
    - Login sederhana dengan password statis (demo)
-   - Tabel semua laporan + pencarian & filter status
+   -    Tabel semua laporan + pencarian & filter tanggal/status
    - Ubah status tindak lanjut + catatan
    - Setiap perubahan masuk ke riwayat laporan
    ============================================================ */
@@ -11,6 +11,7 @@
 const stateAdmin = {
   q: "",
   status: "",
+  tanggal: "",
 };
 
 document.addEventListener("DOMContentLoaded", inisialisasiAdmin);
@@ -99,11 +100,17 @@ function tampilkanPanelAdmin() {
 /* ---------- Event panel admin ---------- */
 function pasangEventPanel() {
   const cari = document.getElementById("adminSearch");
+  const filterTanggal = document.getElementById("adminFilterTanggal");
   const filterStatus = document.getElementById("adminFilterStatus");
   const tbody = document.getElementById("adminTableBody");
 
   cari.addEventListener("input", () => {
     stateAdmin.q = cari.value;
+    renderTabelAdmin();
+  });
+
+  filterTanggal.addEventListener("change", () => {
+    stateAdmin.tanggal = filterTanggal.value;
     renderTabelAdmin();
   });
 
@@ -115,7 +122,9 @@ function pasangEventPanel() {
   document.getElementById("adminResetFilter").addEventListener("click", () => {
     stateAdmin.q = "";
     stateAdmin.status = "";
+    stateAdmin.tanggal = "";
     cari.value = "";
+    filterTanggal.value = "";
     filterStatus.value = "";
     renderTabelAdmin();
     tampilkanToast("Filter tabel admin direset.", "info", "Filter Direset");
@@ -169,7 +178,7 @@ function renderTabelAdmin() {
     (laporan) => laporan.status === "Selesai"
   ).length;
 
-  // Filter pencarian & status
+  // Filter pencarian, tanggal, dan status
   let hasil = [...semua];
 
   const kataKunci = stateAdmin.q.trim().toLowerCase();
@@ -190,6 +199,12 @@ function renderTabelAdmin() {
 
   if (stateAdmin.status) {
     hasil = hasil.filter((laporan) => laporan.status === stateAdmin.status);
+  }
+
+  if (stateAdmin.tanggal) {
+    hasil = hasil.filter(
+      (laporan) => String(laporan.tanggal || "").slice(0, 10) === stateAdmin.tanggal
+    );
   }
 
   // Urutkan dari laporan terbaru

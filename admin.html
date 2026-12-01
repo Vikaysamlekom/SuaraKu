@@ -13,29 +13,21 @@
   <link rel="stylesheet" href="assets/css/style.css" />
 </head>
 <body>
-  <!-- ================= NAVBAR ================= -->
+  <!-- ================= NAVIGASI ADMIN ================= -->
   <header class="site-header">
-    <nav class="navbar container" aria-label="Navigasi utama">
+    <nav class="navbar container" aria-label="Navigasi panel admin">
       <a class="brand" href="index.html" aria-label="SUARAKU, kembali ke beranda">
         <span class="brand-icon"><i class="fa-solid fa-bullhorn" aria-hidden="true"></i></span>
         <span class="brand-text">SUARA<span>KU</span></span>
       </a>
 
-      <button class="nav-toggle" id="navToggle" type="button" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="navMenu">
-        <span></span><span></span><span></span>
-      </button>
-
-      <div class="nav-menu" id="navMenu">
-        <a class="nav-link" href="index.html">Beranda</a>
-        <a class="nav-link" href="laporan.html">Laporan</a>
-        <a class="nav-link" href="dashboard.html">Dashboard</a>
-        <a class="nav-link active" href="admin.html" aria-current="page">Admin</a>
+      <div class="admin-nav-menu">
+        <a class="btn btn-outline btn-sm" href="index.html">
+          <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Kembali ke Situs
+        </a>
         <button class="theme-toggle" id="themeToggle" type="button" aria-label="Aktifkan tema gelap">
           <i class="fa-solid fa-moon" aria-hidden="true"></i>
         </button>
-        <a class="btn btn-primary btn-sm nav-cta" href="buat-laporan.html">
-          <i class="fa-solid fa-plus" aria-hidden="true"></i> Buat Laporan
-        </a>
       </div>
     </nav>
   </header>
@@ -98,9 +90,6 @@
               </div>
             </div>
             <div class="admin-toolbar">
-              <a class="btn btn-outline btn-sm" href="dashboard.html">
-                <i class="fa-solid fa-chart-simple" aria-hidden="true"></i> Dashboard
-              </a>
               <button class="btn btn-outline btn-sm" type="button" id="btnLogout">
                 <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i> Keluar
               </button>
@@ -131,6 +120,7 @@
               <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
               <input class="form-control" type="search" id="adminSearch" placeholder="Cari judul, pelapor, atau lokasi..." autocomplete="off" />
             </div>
+            <input class="form-control" type="date" id="adminFilterTanggal" aria-label="Filter berdasarkan tanggal laporan" title="Filter berdasarkan tanggal laporan" />
             <select class="form-select" id="adminFilterStatus" aria-label="Filter status laporan">
               <option value="">Semua status</option>
               <option value="Dikirim">Dikirim</option>
@@ -194,68 +184,6 @@
       </div>
     </section>
   </main>
-
-  <!-- ================= FOOTER ================= -->
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div class="footer-brand">
-          <a class="brand" href="index.html">
-            <span class="brand-icon"><i class="fa-solid fa-bullhorn" aria-hidden="true"></i></span>
-            <span class="brand-text">SUARA<span>KU</span></span>
-          </a>
-          <p>
-            Platform pengumpulan, pemetaan, dan prioritas masalah mahasiswa.
-            Suara Mahasiswa, Kampus Lebih Baik.
-          </p>
-          <div class="footer-social">
-            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram SUARAKU"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
-            <a href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="X SUARAKU"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a>
-            <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" aria-label="YouTube SUARAKU"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a>
-          </div>
-        </div>
-
-        <div class="footer-col">
-          <h3>Navigasi</h3>
-          <ul class="footer-links">
-            <li><a href="index.html">Beranda</a></li>
-            <li><a href="laporan.html">Daftar Laporan</a></li>
-            <li><a href="buat-laporan.html">Buat Laporan</a></li>
-            <li><a href="dashboard.html">Dashboard</a></li>
-            <li><a href="admin.html">Panel Admin</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-col">
-          <h3>Kategori</h3>
-          <ul class="footer-links">
-            <li><a href="laporan.html?kategori=Jaringan%2FWi-Fi">Jaringan/Wi-Fi</a></li>
-            <li><a href="laporan.html?kategori=Fasilitas%20Kelas">Fasilitas Kelas</a></li>
-            <li><a href="laporan.html?kategori=Parkir">Parkir</a></li>
-            <li><a href="laporan.html?kategori=Kebersihan">Kebersihan</a></li>
-            <li><a href="laporan.html?kategori=Keamanan">Keamanan</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-col">
-          <h3>Informasi</h3>
-          <ul class="footer-contact">
-            <li><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Kampus Merdeka, Indonesia</li>
-            <li><i class="fa-solid fa-envelope" aria-hidden="true"></i> halo@suaraku.kampus</li>
-            <li><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Project demo frontend-only</li>
-          </ul>
-          <ul class="footer-links footer-reset">
-            <li><button type="button" data-reset-demo><i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Reset Data Demo</button></li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="footer-bottom">
-        <span>&copy; <span data-tahun>2026</span> SUARAKU. Dibuat untuk tugas Pemrograman Web 1.</span>
-        <span>HTML5 &middot; CSS3 &middot; Vanilla JavaScript</span>
-      </div>
-    </div>
-  </footer>
 
   <script src="assets/js/data.js"></script>
   <script src="assets/js/main.js"></script>

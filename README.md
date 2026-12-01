@@ -33,7 +33,7 @@ Seluruh data disimpan di **localStorage** browser, sehingga aplikasi dapat langs
 - **Voting toggle** — satu pengguna hanya bisa memberi satu vote per laporan dan dapat membatalkannya. Vote memengaruhi skor prioritas.
 - **Skor prioritas otomatis** — kombinasi jumlah vote dan tingkat urgensi dengan label **Rendah / Sedang / Tinggi / Kritis**.
 - **Detail laporan** — galeri foto dengan lightbox, timeline status, dan kolom komentar.
-- **Panel admin** — login demo, pencarian/filter, dan pembaruan status beserta catatan tindak lanjut.
+- **Panel admin** — login demo, pencarian, filter tanggal/status, dan pembaruan status beserta catatan tindak lanjut.
 - **Dashboard visual** — grafik Chart.js: distribusi kategori, distribusi lokasi, tren laporan 14 hari, kartu ringkasan, dan tabel 10 laporan prioritas tertinggi.
 - **Dark mode** — tema terang/gelap dengan preferensi tersimpan di localStorage.
 - **Responsif** — layout desktop, tablet, dan mobile dengan navbar hamburger serta grid adaptif.
@@ -51,7 +51,7 @@ Seluruh data disimpan di **localStorage** browser, sehingga aplikasi dapat langs
 | Detail Laporan | `detail.html?id=...` | Informasi lengkap, galeri + lightbox, vote, timeline status, komentar |
 | Buat Laporan | `buat-laporan.html` | Form validasi, upload/preview foto, simpan ke localStorage |
 | Dashboard | `dashboard.html` | Ringkasan angka dan 3 grafik Chart.js + tabel top 10 prioritas |
-| Admin | `admin.html` | Login demo, tabel pengelolaan, ubah status & catatan tindak lanjut |
+| Admin | `admin.html` | Panel terpisah dari navigasi publik; login demo, tabel pengelolaan, ubah status & catatan tindak lanjut |
 
 ---
 
@@ -133,7 +133,7 @@ Tidak ada proses build, npm install, atau konfigurasi backend.
 
 | Field | Nilai |
 | --- | --- |
-| Halaman | `admin.html` |
+| Halaman | `admin.html` (dibuka langsung; tidak ditampilkan di navigasi publik) |
 | Password | `admin123` |
 
 Password disimpan sebagai konstanta demo di `assets/js/data.js`. Sesi login hanya berlaku selama tab browser terbuka (`sessionStorage`) dan bukan autentikasi produksi.
