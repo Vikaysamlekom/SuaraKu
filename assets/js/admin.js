@@ -121,6 +121,13 @@ function pasangEventPanel() {
     tampilkanToast("Filter tabel admin direset.", "info", "Filter Direset");
   });
 
+  document.getElementById("adminCommentList").addEventListener("submit", (event) => {
+    const form = event.target.closest("[data-balasan-form]");
+    if (!form) return;
+    event.preventDefault();
+    simpanBalasanKomentar(form);
+  });
+
   // Event delegation tombol Simpan
   tbody.addEventListener("click", (event) => {
     const tombol = event.target.closest("[data-simpan]");
@@ -147,6 +154,8 @@ function pasangEventPanel() {
 function renderTabelAdmin() {
   const semua = getSemuaLaporan();
   const tbody = document.getElementById("adminTableBody");
+
+  renderKomentarAdmin(semua);
 
   // Ringkasan mini
   document.getElementById("adminTotal").textContent = semua.length;
@@ -241,6 +250,87 @@ function renderTabelAdmin() {
         </tr>`;
     })
     .join("");
+}
+
+/* ---------- Balasan komentar mahasiswa ---------- */
+function renderKomentarAdmin(semua = getSemuaLaporan()) {
+  const wadah = document.getElementById("adminCommentList");
+  const komentarSemua = semua.flatMap((laporan) =>
+    laporan.komentar.map((komentar, indeks) => ({ laporan, komentar, indeks }))
+  );
+
+  document.getElementById("adminKomentarJumlah").textContent =
+    `${komentarSemua.length} komentar`;
+
+  if (komentarSemua.length === 0) {
+    wadah.innerHTML = '<p class="comment-empty">Belum ada komentar dari mahasiswa.</p>';
+    return;
+  }
+
+  wadah.innerHTML = komentarSemua
+    .map(({ laporan, komentar, indeks }) => {
+      const balasan = Array.isArray(komentar.balasan) ? komentar.balasan : [];
+      return `
+        <article class="admin-comment-card">
+          <div class="admin-comment-context">
+            <a href="detail.html?id=${laporan.id}">${esc(laporan.judul)}</a>
+            <span>${esc(laporan.kategori)} &middot; ${esc(laporan.lokasi)}</span>
+          </div>
+          <div class="admin-comment-message">
+            <div class="comment-head">
+              <strong>${esc(komentar.nama || "Mahasiswa")}</strong>
+              <time>${formatTanggal(komentar.tanggal)}</time>
+            </div>
+            <p>${esc(komentar.isi)}</p>
+          </div>
+          ${
+            balasan.length
+              ? `<div class="admin-replies">
+                  ${balasan
+                    .map(
+                      (item) => `
+                        <div class="admin-reply">
+                          <div class="comment-head">
+                            <strong>${esc(item.nama || "Admin SUARAKU")}</strong>
+                            <time>${formatTanggal(item.tanggal)}</time>
+                          </div>
+                          <p>${esc(item.isi)}</p>
+                        </div>`
+                    )
+                    .join("")}
+                </div>`
+              : ""
+          }
+          <form class="admin-reply-form" data-balasan-form data-laporan="${laporan.id}" data-komentar="${indeks}">
+            <label class="sr-only" for="balasan-${laporan.id}-${indeks}">Balas komentar ${esc(komentar.nama || "Mahasiswa")}</label>
+            <textarea class="form-control" id="balasan-${laporan.id}-${indeks}" name="balasan" rows="2" minlength="3" maxlength="500" required placeholder="Tulis balasan admin..."></textarea>
+            <button class="btn btn-primary btn-sm" type="submit">
+              <i class="fa-solid fa-reply" aria-hidden="true"></i> Kirim Balasan
+            </button>
+          </form>
+        </article>`;
+    })
+    .join("");
+}
+
+function simpanBalasanKomentar(form) {
+  const input = form.elements.balasan;
+  const isi = input.value.trim();
+  if (isi.length < 3 || isi.length > 500) {
+    input.classList.add("is-invalid");
+    input.focus();
+    tampilkanToast("Balasan harus berisi 3 sampai 500 karakter.", "error", "Balasan Belum Valid");
+    return;
+  }
+
+  const hasil = tambahBalasanAdmin(form.dataset.laporan, form.dataset.komentar, isi);
+  if (!hasil) {
+    tampilkanToast("Balasan gagal disimpan. Coba lagi.", "error");
+    return;
+  }
+
+  renderKomentarAdmin();
+  tampilkanToast("Balasan admin berhasil dikirim.", "sukses", "Balasan Terkirim");
 }
 
 /* ---------- Simpan perubahan status ---------- */

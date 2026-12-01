@@ -166,8 +166,9 @@ function renderKomentar() {
   }
 
   daftar.innerHTML = laporanAktif.komentar
-    .map(
-      (komentar) => `
+    .map((komentar) => {
+      const balasan = Array.isArray(komentar.balasan) ? komentar.balasan : [];
+      return `
       <div class="comment-item">
         <div class="avatar" aria-hidden="true">${esc((komentar.nama || "M").charAt(0))}</div>
         <div class="comment-body">
@@ -176,9 +177,27 @@ function renderKomentar() {
             <time datetime="${esc(komentar.tanggal)}">${formatTanggal(komentar.tanggal)}</time>
           </div>
           <p>${esc(komentar.isi)}</p>
+          ${
+            balasan.length
+              ? `<div class="detail-replies">
+                  ${balasan
+                    .map(
+                      (item) => `
+                        <div class="detail-reply">
+                          <div class="comment-head">
+                            <strong>${esc(item.nama || "Admin SUARAKU")}</strong>
+                            <time datetime="${esc(item.tanggal)}">${formatTanggal(item.tanggal)}</time>
+                          </div>
+                          <p>${esc(item.isi)}</p>
+                        </div>`
+                    )
+                    .join("")}
+                </div>`
+              : ""
+          }
         </div>
-      </div>`
-    )
+      </div>`;
+    })
     .join("");
 }
 

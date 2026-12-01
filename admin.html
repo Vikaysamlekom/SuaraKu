@@ -51,8 +51,8 @@
         </nav>
         <h1>Panel Admin</h1>
         <p>
-          Simulasi panel pengelola: ubah status tindak lanjut laporan dan tambahkan catatan.
-          Setiap perubahan akan tercatat di timeline laporan.
+          Kelola status dan catatan laporan, serta balas komentar mahasiswa dari panel admin.
+          Balasan akan tampil pada halaman detail laporan.
         </p>
       </div>
     </section>
@@ -178,6 +178,18 @@
               tindak lanjut di halaman detail laporan.
             </p>
           </div>
+
+          <section class="table-card admin-comments" aria-labelledby="adminKomentarJudul">
+            <div class="chart-head">
+              <h2 id="adminKomentarJudul"><i class="fa-solid fa-comments" aria-hidden="true"></i> Komentar Mahasiswa</h2>
+              <small id="adminKomentarJumlah">0 komentar</small>
+            </div>
+            <div class="admin-comment-list" id="adminCommentList"></div>
+            <p class="admin-note">
+              <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+              Balasan admin akan tampil di halaman detail laporan terkait.
+            </p>
+          </section>
         </div>
       </div>
     </section>

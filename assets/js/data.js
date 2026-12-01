@@ -678,18 +678,20 @@ function hitungSkor(laporan) {
   return vote * 2 + bobot;
 }
 
-// Label prioritas otomatis berdasarkan rentang skor
-function labelPrioritas(skor) {
-  if (skor <= 15) return "Rendah";
-  if (skor <= 35) return "Sedang";
-  if (skor <= 55) return "Tinggi";
-  return "Kritis";
+// Label prioritas mengikuti skor, tetapi tidak boleh di bawah urgensi pelapor
+function labelPrioritas(skor, urgensi = "Rendah") {
+  const labelSkor =
+    skor <= 15 ? "Rendah" : skor <= 35 ? "Sedang" : skor <= 55 ? "Tinggi" : "Kritis";
+  const urutan = ["Rendah", "Sedang", "Tinggi", "Kritis"];
+  const indeksUrgensi = Math.max(0, urutan.indexOf(urgensi));
+  const indeksLabel = Math.max(urutan.indexOf(labelSkor), indeksUrgensi);
+  return urutan[indeksLabel];
 }
 
 // Mengembalikan skor + label + kelas CSS sekaligus
 function infoPrioritas(laporan) {
   const skor = hitungSkor(laporan);
-  const label = labelPrioritas(skor);
+  const label = labelPrioritas(skor, laporan.urgensi);
   return {
     skor,
     label,
@@ -741,7 +743,7 @@ function toggleVote(idLaporan) {
     voted,
     vote: laporan.vote,
     skor,
-    label: labelPrioritas(skor),
+    label: labelPrioritas(skor, laporan.urgensi),
   };
 }
 
@@ -760,6 +762,26 @@ function tambahKomentar(idLaporan, nama, isi) {
   laporan.komentar.push(komentarBaru);
   simpanSemuaLaporan(semua);
   return komentarBaru;
+}
+
+function tambahBalasanAdmin(idLaporan, indeksKomentar, isi) {
+  const teks = typeof isi === "string" ? isi.trim() : "";
+  if (teks.length < 3 || teks.length > 500) return null;
+
+  const semua = getSemuaLaporan();
+  const laporan = semua.find((item) => String(item.id) === String(idLaporan));
+  const komentar = laporan && laporan.komentar[Number(indeksKomentar)];
+  if (!komentar) return null;
+
+  if (!Array.isArray(komentar.balasan)) komentar.balasan = [];
+  const balasan = {
+    nama: "Admin SUARAKU",
+    isi: teks,
+    tanggal: hariIni(),
+  };
+  komentar.balasan.push(balasan);
+
+  return simpanSemuaLaporan(semua) ? balasan : null;
 }
 
 /* ---------- Status tindak lanjut ---------- */
