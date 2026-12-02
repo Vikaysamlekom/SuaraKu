@@ -166,8 +166,18 @@ function renderKomentar() {
   }
 
   daftar.innerHTML = laporanAktif.komentar
-    .map((komentar) => {
+    .map((komentar, indeks) => {
       const balasan = Array.isArray(komentar.balasan) ? komentar.balasan : [];
+      const formAdmin = sedangLoginAdmin()
+        ? `
+          <form class="detail-reply-form" data-balasan-detail data-komentar="${indeks}">
+            <label class="sr-only" for="balasan-detail-${indeks}">Balas komentar ${esc(komentar.nama || "Mahasiswa")}</label>
+            <textarea class="form-control" id="balasan-detail-${indeks}" name="balasan" rows="2" minlength="3" maxlength="500" required placeholder="Tulis balasan sebagai admin..."></textarea>
+            <button class="btn btn-primary btn-sm" type="submit">
+              <i class="fa-solid fa-reply" aria-hidden="true"></i> Balas
+            </button>
+          </form>`
+        : "";
       return `
       <div class="comment-item">
         <div class="avatar" aria-hidden="true">${esc((komentar.nama || "M").charAt(0))}</div>
@@ -195,6 +205,7 @@ function renderKomentar() {
                 </div>`
               : ""
           }
+          ${formAdmin}
         </div>
       </div>`;
     })
@@ -291,6 +302,40 @@ function pasangEventDetail() {
     renderKomentar();
 
     tampilkanToast("Komentar kamu berhasil ditambahkan.", "sukses", "Komentar Terkirim");
+  });
+
+  document.getElementById("komentarList").addEventListener("submit", (event) => {
+    const formBalasan = event.target.closest("[data-balasan-detail]");
+    if (!formBalasan) return;
+
+    event.preventDefault();
+    if (!sedangLoginAdmin()) {
+      tampilkanToast("Login sebagai admin untuk membalas komentar.", "error", "Akses Admin Diperlukan");
+      return;
+    }
+
+    const input = formBalasan.elements.balasan;
+    const teks = input.value.trim();
+    if (teks.length < 3 || teks.length > 500) {
+      input.classList.add("is-invalid");
+      input.focus();
+      tampilkanToast("Balasan harus berisi 3 sampai 500 karakter.", "error", "Balasan Belum Valid");
+      return;
+    }
+
+    const hasil = tambahBalasanAdmin(
+      laporanAktif.id,
+      formBalasan.dataset.komentar,
+      teks
+    );
+    if (!hasil) {
+      tampilkanToast("Balasan gagal disimpan. Coba lagi.", "error");
+      return;
+    }
+
+    laporanAktif = cariLaporan(laporanAktif.id);
+    renderKomentar();
+    tampilkanToast("Balasan admin berhasil dikirim.", "sukses", "Balasan Terkirim");
   });
 
   pasangLightbox();
