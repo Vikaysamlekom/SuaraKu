@@ -511,7 +511,12 @@ ul, ol {
 .theme-toggle:hover {
   border-color: var(--primary-300);
   color: var(--primary-600);
-  transform: rotate(-12deg);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .theme-toggle:hover {
+    transform: rotate(-12deg);
+  }
 }
 
 .nav-cta {
