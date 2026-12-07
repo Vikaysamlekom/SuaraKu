@@ -2000,19 +2000,6 @@ html[data-theme="dark"] .kategori-card:nth-child(3n) .kategori-icon {
   resize: vertical;
 }
 
-.detail-reply-form {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: end;
-  gap: 0.65rem;
-  margin-top: 0.85rem;
-}
-
-.detail-reply-form textarea {
-  min-height: 68px;
-  resize: vertical;
-}
-
 /* Lightbox */
 .lightbox {
   position: fixed;
@@ -3420,10 +3407,6 @@ html[data-theme="dark"] .site-footer {
   }
 
   .admin-reply-form {
-    grid-template-columns: 1fr;
-  }
-
-  .detail-reply-form {
     grid-template-columns: 1fr;
   }
 
